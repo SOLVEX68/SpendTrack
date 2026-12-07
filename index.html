@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="A simple personal expense tracker.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>SpendTrack</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">₹</div><div><h1>SpendTrack</h1><p>Your money, in focus.</p></div></div>
+      <button id="installBtn" class="icon-btn" hidden aria-label="Install app">↓</button>
+    </header>
+
+    <section class="hero panel">
+      <div class="eyebrow">TOTAL SPENT THIS MONTH</div>
+      <div class="hero-amount" id="monthTotal">₹0.00</div>
+      <div class="hero-foot"><span id="monthLabel">This month</span><span class="live-dot">● Stored on this device</span></div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="stat panel"><div class="stat-icon violet">☀</div><div class="eyebrow">TODAY</div><strong id="todayTotal">₹0</strong><small id="todayCount">0 expenses</small></article>
+      <article class="stat panel"><div class="stat-icon blue">▦</div><div class="eyebrow">THIS YEAR</div><strong id="yearTotal">₹0</strong><small id="yearCount">0 expenses</small></article>
+    </section>
+
+    <section class="section-head"><div><h2>Spending overview</h2><p>Monthly totals at a glance</p></div><span class="chip" id="yearChip"></span></section>
+    <section class="panel chart-panel">
+      <div class="chart" id="chart" aria-label="Monthly spending chart"></div>
+      <div class="chart-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+    </section>
+
+    <section class="section-head"><div><h2>Recent expenses</h2><p>Your latest transactions</p></div><button class="text-btn" id="viewAllBtn">View all</button></section>
+    <section class="panel transactions" id="transactions"><div class="empty"><div>◷</div><strong>No expenses yet</strong><p>Add your first expense to get started.</p></div></section>
+
+    <button class="add-btn" id="openAdd"><span>＋</span> Add expense</button>
+    <footer>SpendTrack <span>•</span> Private by design</footer>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active"><span>⌂</span>Home</button>
+    <button class="nav-item" id="historyNav"><span>▤</span>History</button>
+    <button class="nav-item" id="reportNav"><span>▥</span>Reports</button>
+  </nav>
+
+  <dialog id="expenseDialog">
+    <form id="expenseForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">NEW TRANSACTION</div><h2>Add expense</h2></div><button type="button" class="close-btn" id="closeAdd">×</button></div>
+      <label for="amount">Amount (₹)</label>
+      <div class="amount-wrap"><span>₹</span><input id="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required></div>
+      <label for="title">What did you spend on?</label>
+      <input id="title" maxlength="60" placeholder="e.g. Lunch, bus ticket" required>
+      <label>Category</label>
+      <div class="categories" id="categories">
+        <button type="button" class="category selected" data-category="Food">🍔<span>Food</span></button>
+        <button type="button" class="category" data-category="Travel">🚌<span>Travel</span></button>
+        <button type="button" class="category" data-category="Shopping">🛍️<span>Shopping</span></button>
+        <button type="button" class="category" data-category="Bills">🧾<span>Bills</span></button>
+        <button type="button" class="category" data-category="Health">💊<span>Health</span></button>
+        <button type="button" class="category" data-category="Other">✦<span>Other</span></button>
+      </div>
+      <label for="date">Date</label>
+      <input id="date" type="date" required>
+      <button class="submit-btn" type="submit">Save expense</button>
+    </form>
+  </dialog>
+
+  <dialog id="listDialog">
+    <div class="dialog-head"><div><div class="eyebrow">YOUR TRANSACTIONS</div><h2 id="listTitle">Expense history</h2></div><button class="close-btn" id="closeList">×</button></div>
+    <div class="filter-row"><input id="searchInput" placeholder="Search expenses…"><select id="monthFilter"><option value="all">All months</option></select></div>
+    <div id="allTransactions" class="all-transactions"></div>
+    <div class="dialog-note">Your records are saved only in this browser on this device.</div>
+  </dialog>
+
+  <dialog id="reportDialog">
+    <div class="dialog-head"><div><div class="eyebrow">YOUR MONEY SUMMARY</div><h2>Reports</h2></div><button class="close-btn" id="closeReport">×</button></div>
+    <div class="report-total"><span>This year</span><strong id="reportYearTotal">₹0</strong></div>
+    <h3>By category</h3><div id="categoryReport"></div>
+    <button class="submit-btn secondary-btn" id="exportBtn">Export expenses as CSV</button>
+    <div class="dialog-note">CSV files can be opened in spreadsheet apps.</div>
+  </dialog>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
